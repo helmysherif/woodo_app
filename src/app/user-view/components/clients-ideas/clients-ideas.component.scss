@@ -1,0 +1,19 @@
+.department-item {
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  // background-color: aqua;
+}
+::ng-deep .custom-carousel {
+  .department-item {
+    margin: 20px;
+    height: 150px;
+  }
+}
+.no-wow {
+  visibility: visible !important;
+  animation-name: none !important;
+}

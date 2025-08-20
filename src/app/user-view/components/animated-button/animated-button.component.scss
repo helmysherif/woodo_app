@@ -1,0 +1,37 @@
+@use "../../../../styles/fonts.scss" as *;
+.button-label {
+  @extend .tajawal;
+  // border: 2px solid var(--main-color);
+  background-color: transparent;
+  border-radius: 10px;
+  // color: var(--main-color);
+  padding: 10px 20px;
+  font-size: 1.1rem;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  overflow: hidden;
+  position: relative;
+  transition: color 0.4s ease-in-out;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background-color: var(--text-color, #000);
+    transition: width 0.4s ease-in-out;
+    z-index: -1;
+    inset-inline-start: 0;
+  }
+  &:hover::before {
+    width: 100%;
+  }
+  &:hover {
+    color: #ffffff !important;
+  }
+}

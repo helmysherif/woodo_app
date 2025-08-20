@@ -1,0 +1,29 @@
+<p-carousel
+  [value]="idea()"
+  [numVisible]="6"
+  [numScroll]="1"
+  [circular]="true"
+  [responsiveOptions]="responsiveOptions"
+  [showIndicators]="false"
+  styleClass="custom-carousel"
+>
+  <ng-template pTemplate="previousicon">
+    <span class="custom-prev-icon">
+      <i class="pi pi-arrow-left"></i>
+    </span>
+  </ng-template>
+  <ng-template pTemplate="nexticon">
+    <span class="custom-prev-icon">
+      <i class="pi pi-arrow-right"></i>
+    </span>
+  </ng-template>
+  <ng-template let-image #item>
+    <div class="department-item">
+      <img
+        [src]="image.image"
+        alt="{{ image.image }}"
+        class="department-image"
+      />
+    </div>
+  </ng-template>
+</p-carousel>

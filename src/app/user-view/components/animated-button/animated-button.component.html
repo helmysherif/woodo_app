@@ -1,0 +1,11 @@
+<button
+  class="button-label animated-button"
+  [ngStyle]="{
+    color: textColor() ? textColor() : '#ff6600',
+    border: '2px solid ' + (textColor() ? textColor() : '#ff6600'),
+    width: fullWidth() ? '100%' : 'auto'
+  }"
+  [style.--text-color]="textColor() ? textColor() : '#ff6600'"
+>
+  {{ buttonLabel() }}
+</button>

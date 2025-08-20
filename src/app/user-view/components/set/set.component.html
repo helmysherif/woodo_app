@@ -1,0 +1,36 @@
+<section class="set">
+  <div class="set-image">
+    <img [src]="set().image" [alt]="set().arabicDesc" />
+    <div class="favorite-icons" (click)="toggleFavorite()">
+      @if( set().isFavorite) {
+      <i class="pi pi-heart-fill"></i>
+      } @else {
+      <i class="pi pi-heart"></i>
+      }
+    </div>
+  </div>
+  <div class="set-info">
+    <p class="set-info-name">
+      {{ direction == "rtl" ? set().arabicName : set().englishName }}
+    </p>
+    <p class="set-info-price">
+      {{ set().price | currency : "USD" }}
+    </p>
+  </div>
+  <div class="set-desc">
+    <p>
+      {{ direction == "rtl" ? set().arabicDesc : set().englishDesc }}
+    </p>
+  </div>
+  <div class="set-ratings">
+    <p>{{ set().rating }}</p>
+    <app-rating-stars [rating]="set().rating"></app-rating-stars>
+  </div>
+  <div class="mb-2">
+    <app-animated-button
+      [buttonLabel]="direction == 'rtl' ? 'أضف إلي السلة' : 'Add to Cart'"
+      [textColor]="'#6d758f'"
+      [fullWidth]="true"
+    ></app-animated-button>
+  </div>
+</section>

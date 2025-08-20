@@ -1,0 +1,52 @@
+<div class="carpenter">
+  <div class="carpenter-img">
+    <img [src]="carpenter().image" alt="" />
+    <div class="add-favorite-icon" (click)="addToFavorite()">
+      @if(!isAddedToFavorite()) {
+      <i class="pi pi-heart"></i>
+      } @else {
+      <i class="pi pi-heart-fill"></i>
+      }
+    </div>
+  </div>
+  <div
+    class="carpenter-info"
+    [ngStyle]="{
+      'text-align': direction() === 'rtl' ? 'right' : 'left'
+    }"
+  >
+    <h4 class="carpenter-info-name">
+      {{
+        direction() === "rtl" ? carpenter().arabicName : carpenter().englishName
+      }}
+    </h4>
+    <div class="carpenter-info-rating">
+      <span
+        [ngStyle]="{
+          'margin-left': direction() === 'rtl' ? '10px' : '0px',
+          'margin-right': direction() === 'ltr' ? '10px' : '0'
+        }"
+        >{{ carpenter().rating }}</span
+      >
+      <i
+        class="pi pi-star-fill rating-star"
+        [class.not-rated]="star > carpenter().rating"
+        [class.rated]="star <= carpenter().rating"
+        *ngFor="let star of [1, 2, 3, 4, 5]"
+        [ngStyle]="{
+          'margin-left': direction() === 'rtl' ? '0px' : '10px',
+          'margin-right': direction() === 'ltr' ? '0px' : '10px'
+        }"
+      ></i>
+    </div>
+    <div class="carpenter-info-desc">
+      <p>
+        {{
+          direction() === "rtl"
+            ? carpenter().arabicDesc
+            : carpenter().englishDesc
+        }}
+      </p>
+    </div>
+  </div>
+</div>

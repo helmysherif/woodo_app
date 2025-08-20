@@ -1,0 +1,11 @@
+<div class="rating-stars">
+  <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+    <i
+      class="pi pi-star-fill rating-star"
+      [ngClass]="{
+        fill: star <= rating(),
+        'not-fill': star > rating()
+      }"
+    ></i>
+  </ng-container>
+</div>

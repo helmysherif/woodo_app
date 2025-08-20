@@ -1,0 +1,11 @@
+.rating-star {
+  color: var(--yellow-color);
+  font-size: 1.2rem;
+  margin-right: 0.2rem;
+  &.fill {
+    color: var(--yellow-color);
+  }
+  &.not-fill {
+    color: #bdbdbd;
+  }
+}

@@ -1,0 +1,134 @@
+@use "../../../../styles/fonts.scss";
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  position: fixed;
+  width: 100%;
+  transition: 0.4s;
+  &-logo {
+    @media all and (max-width: 768px) {
+      display: none;
+    }
+  }
+  &-links {
+    ul {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      li {
+        color: var(--white-color);
+        font-size: 17px;
+        font-weight: 500;
+        @extend .tajawal;
+        cursor: pointer;
+        &.active {
+          color: var(--main-color);
+        }
+      }
+    }
+    @media all and (max-width: 768px) {
+      display: none;
+    }
+  }
+  &-links2 {
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      li {
+        color: var(--black-color);
+        font-size: 17px;
+        font-weight: 500;
+        @extend .tajawal;
+        cursor: pointer;
+        margin-bottom: 10px;
+        &.active {
+          color: var(--main-color);
+        }
+      }
+    }
+  }
+  &-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    &-orders-count {
+      display: flex;
+      align-items: center;
+      position: relative;
+      .orders-count {
+        color: var(--white-color);
+        background-color: var(--main-color);
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        text-align: center;
+        @extend .tajawal;
+        font-size: 17px;
+        position: absolute;
+        top: -10px;
+        right: -14px;
+      }
+    }
+    &-login {
+      button {
+        background-color: var(--light-white-color);
+        border-radius: 5px;
+        padding: 10px;
+        cursor: pointer;
+        color: var(--white-color);
+        font-size: 15px;
+        font-weight: 500;
+        @extend .tajawal;
+        border: 0;
+      }
+    }
+  }
+  &-menu-toggle {
+    @media all and (min-width: 769px) {
+      display: none;
+    }
+    i {
+      background-color: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--white-color);
+      font-size: 24px;
+      cursor: pointer;
+    }
+  }
+}
+// ::ng-deep .custom-sidebar {
+//   align-self: flex-end !important;
+// }
+.pi-shopping-bag {
+  color: #fff;
+  font-size: 24px;
+}
+.scrolled-navbar {
+  background-color: #fff;
+  z-index: 999;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+  .pi-bars {
+    color: #000;
+  }
+  .navbar-links {
+    li {
+      color: var(--black-color);
+    }
+  }
+  .navbar-actions-login {
+    button {
+      color: var(--black-color);
+      background-color: var(--light-white-color);
+    }
+  }
+  .pi-shopping-bag {
+    color: #000;
+  }
+}

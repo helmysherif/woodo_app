@@ -1,0 +1,55 @@
+<nav class="navbar" [class.scrolled-navbar]="isScrolled">
+  <div class="navbar-menu-toggle">
+    <i (click)="sidebarVisible = true" class="pi pi-bars"></i>
+  </div>
+  <div class="navbar-logo">
+    <img src="images/woodo_logo.svg" alt="" />
+  </div>
+  <div class="navbar-links">
+    <ul>
+      <li routerLinkActive="active" routerLink="/user/contact">
+        {{ "CONTACT_US" | translate }}
+      </li>
+      <li routerLinkActive="active">{{ "ABOUT_US" | translate }}</li>
+      <li routerLinkActive="active">{{ "DEPARTMENTS" | translate }}</li>
+      <li routerLinkActive="active" routerLink="/user/home">
+        {{ "HOME" | translate }}
+      </li>
+    </ul>
+  </div>
+  <div class="navbar-actions">
+    <div class="navbar-actions-orders-count">
+      <span class="orders-count">0</span>
+      <i class="pi pi-shopping-bag"></i>
+      <!-- <img src="images/bag.svg" alt="Cart" /> -->
+    </div>
+    <div class="navbar-actions-login">
+      <button>{{ "LOGIN" | translate }}</button>
+    </div>
+  </div>
+</nav>
+<p-sidebar
+  [(visible)]="sidebarVisible"
+  showCloseIcon="false"
+  transitionOptions="0.3s ease-in-out"
+  styleClass="custom-sidebar w-15rem"
+>
+  <!-- position="right" -->
+  <ng-template pTemplate="header">
+    <div class="navbar-logo2">
+      <img src="images/woodo_logo.svg" alt="" />
+    </div>
+  </ng-template>
+  <div class="navbar-links2">
+    <ul>
+      <li routerLinkActive="active" routerLink="/user/home">
+        {{ "HOME" | translate }}
+      </li>
+      <li routerLinkActive="active">{{ "ABOUT_US" | translate }}</li>
+      <li routerLinkActive="active">{{ "DEPARTMENTS" | translate }}</li>
+      <li routerLinkActive="active" routerLink="/user/contact">
+        {{ "CONTACT_US" | translate }}
+      </li>
+    </ul>
+  </div>
+</p-sidebar>
